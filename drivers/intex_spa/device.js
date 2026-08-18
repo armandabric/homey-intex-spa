@@ -128,22 +128,22 @@ class IntexSpaDevice extends Homey.Device {
   async setFilter(enabled) {
     if (this.getCapabilityValue('intex_spa_filter') !== enabled) {
       await this._client.toggleFilter();
-      await this._pollStatus().catch(() => {});
       await this.setCapabilityValue('intex_spa_filter', enabled);
+      await this._pollStatus().catch(() => {});
     }
   }
   async setHeater(enabled) {
     if (this.getCapabilityValue('intex_spa_heater') !== enabled) {
       await this._client.toggleHeater();
-      await this._pollStatus().catch(() => {});
       await this.setCapabilityValue('intex_spa_heater', enabled);
+      await this._pollStatus().catch(() => {});
     }
   }
   async setBubbles(enabled) {
     if (this.getCapabilityValue('intex_spa_bubbles') !== enabled) {
       await this._client.toggleBubbles();
-      await this._pollStatus().catch(() => {});
       await this.setCapabilityValue('intex_spa_bubbles', enabled);
+      await this._pollStatus().catch(() => {});
     }
   }
   async setTargetTemperature(temp) {
