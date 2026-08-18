@@ -16,7 +16,7 @@ class IntexSpaDevice extends Homey.Device {
     this.log(`Intex PureSpa device initialized: ${this.getName()}`);
     this._createClient();
 
-    this.registerCapabilityListener('intex_spa_power',    this._onPowerChanged.bind(this));
+    this.registerCapabilityListener('onoff', this._onPowerChanged.bind(this));
     this.registerCapabilityListener('intex_spa_filter',   this._onFilterChanged.bind(this));
     this.registerCapabilityListener('intex_spa_heater',   this._onHeaterChanged.bind(this));
     this.registerCapabilityListener('intex_spa_bubbles',  this._onBubblesChanged.bind(this));
@@ -83,7 +83,7 @@ class IntexSpaDevice extends Homey.Device {
     const prevCurTemp = this.getCapabilityValue('measure_temperature');
     const prevTgtTemp = this.getCapabilityValue('target_temperature');
 
-    await this.setCapabilityValue('intex_spa_power',   status.power);
+    await this.setCapabilityValue('onoff', status.power);
     await this.setCapabilityValue('intex_spa_filter',  status.filter);
     await this.setCapabilityValue('intex_spa_heater',  status.heater);
     await this.setCapabilityValue('intex_spa_bubbles', status.bubbles);
@@ -110,7 +110,7 @@ class IntexSpaDevice extends Homey.Device {
   }
 
   async _onPowerChanged(value) {
-    if (this.getCapabilityValue('intex_spa_power') !== value) await this._client.togglePower();
+    await this._client.setPower(value);
   }
   async _onFilterChanged(value) {
     if (this.getCapabilityValue('intex_spa_filter') !== value) await this._client.toggleFilter();
@@ -128,18 +128,21 @@ class IntexSpaDevice extends Homey.Device {
   async setFilter(enabled) {
     if (this.getCapabilityValue('intex_spa_filter') !== enabled) {
       await this._client.toggleFilter();
+      await this._pollStatus().catch(() => {});
       await this.setCapabilityValue('intex_spa_filter', enabled);
     }
   }
   async setHeater(enabled) {
     if (this.getCapabilityValue('intex_spa_heater') !== enabled) {
       await this._client.toggleHeater();
+      await this._pollStatus().catch(() => {});
       await this.setCapabilityValue('intex_spa_heater', enabled);
     }
   }
   async setBubbles(enabled) {
     if (this.getCapabilityValue('intex_spa_bubbles') !== enabled) {
       await this._client.toggleBubbles();
+      await this._pollStatus().catch(() => {});
       await this.setCapabilityValue('intex_spa_bubbles', enabled);
     }
   }
